@@ -2,12 +2,10 @@
 import { ref, computed } from 'vue';
 import ProjectModal from './ProjectModal.vue';
 
-import project1 from "../assets/project/Kinraidee.png"
+import project1 from "../assets/project/kinraidee.png"
 import project2 from "../assets/project/helloworld.png"
 import project5 from "../assets/project/BJ21.png"
-// import project2 from "../assets/project/Kinraidee.png"
-// import project1 from "../assets/project/Kinraidee.png"
-// import project1 from "../assets/project/Kinraidee.png"
+
 
 const activeCategory = ref('All');
 const categories = ['All', 'Vue', 'React', 'Vanilla JS', 'Fullstack'];
