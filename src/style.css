@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Configure manual dark mode toggling via the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Define custom theme colors mapping to the provided light/dark themes */
+@theme {
+  /* Light Theme */
+  --color-theme-light-bg: #FFFFFE;
+  --color-theme-light-surface: #F9FAFB;
+  --color-theme-light-text: #111827;
+  --color-theme-light-muted: #6B7280;
+
+  /* Dark Theme */
+  --color-theme-dark-bg: #0F172A;
+  --color-theme-dark-surface: #1E293B;
+  --color-theme-dark-text: #F9FAFB;
+  --color-theme-dark-muted: #9CA3AF;
+
+  /* Shared / Accents */
+  --color-theme-primary: #FEE5A8;
+  --color-theme-cta: #FF2E23;
+  --color-theme-cta-dark: #FF5252;
+}
+
+/* Apply base styling to ensure global dark mode support with smooth transitions */
+@layer base {
+  body {
+    @apply bg-theme-light-bg text-theme-light-text transition-colors duration-300 antialiased;
+    font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  }
+
+  .dark body {
+    @apply bg-theme-dark-bg text-theme-dark-text;
+  }
+}
+
+/* Custom Scrollbar for better aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-theme-light-muted/30 rounded-full;
+}
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-theme-dark-muted/30;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-theme-light-muted/50;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-theme-dark-muted/50;
+}
+
+/* Utility to hide scrollbar for horizontal lists */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
